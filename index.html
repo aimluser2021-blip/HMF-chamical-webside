@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HMF Chemical Enterprises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <div class="brand-lockup">
+          <div class="brand-mark" id="brandMark" aria-hidden="true">
+            <span>H</span>
+            <span>M</span>
+            <span>F</span>
+          </div>
+          <img id="brandLogoImage" class="brand-logo-image hidden" alt="HMF Chemical logo">
+          <div class="brand-copy">
+            <p class="eyebrow">HMF Brand Mark</p>
+            <strong>HMF Chemical</strong>
+          </div>
+        </div>
+        <p class="eyebrow">Sales & Billing Dashboard</p>
+        <h1>HMF Chemical Enterprises</h1>
+        <p class="hero-copy">
+          Simple product selling website for Chrome with item management, invoice billing,
+          QR payment, image upload, and quick customer SMS sharing.
+        </p>
+      </div>
+      <div class="hero-card">
+        <p class="hero-card-label">Today</p>
+        <h2 id="todayDate"></h2>
+        <p id="heroStats">0 products • 0 invoices</p>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow">Business Settings</p>
+            <h2>Shop Details & Payment QR</h2>
+          </div>
+        </div>
+        <form id="settingsForm" class="form-grid">
+          <label>
+            Business Name
+            <input id="businessName" type="text" placeholder="HMF Chemical Enterprises">
+          </label>
+          <label>
+            Phone Number
+            <input id="businessPhone" type="tel" placeholder="9876543210">
+          </label>
+          <label class="full-span">
+            Address
+            <textarea id="businessAddress" rows="2" placeholder="Shop address"></textarea>
+          </label>
+          <label>
+            UPI / Payment Note
+            <input id="upiId" type="text" placeholder="hmfchemicals@upi">
+          </label>
+          <label>
+            QR Code Image
+            <input id="qrImage" type="file" accept="image/*">
+          </label>
+          <label>
+            Business Logo
+            <input id="logoImage" type="file" accept="image/*">
+          </label>
+          <div class="full-span action-row">
+            <button type="submit" class="primary-btn">Save Settings</button>
+          </div>
+        </form>
+        <div class="qr-preview-wrap">
+          <img id="logoPreview" class="logo-preview" alt="Business logo preview">
+          <img id="qrPreview" class="qr-preview" alt="Payment QR preview">
+          <p id="qrFallback" class="muted">Upload your QR code image to show payment details on invoice.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow">Catalog</p>
+            <h2>Add Product Items</h2>
+          </div>
+        </div>
+        <form id="productForm" class="form-grid">
+          <label>
+            Product Name
+            <input id="productName" type="text" required placeholder="Acid Cleaner">
+          </label>
+          <label>
+            Category / Menu
+            <input id="productCategory" type="text" required placeholder="Cleaning Chemicals">
+          </label>
+          <label>
+            Price
+            <input id="productPrice" type="number" min="0" step="0.01" required placeholder="250">
+          </label>
+          <label>
+            Stock
+            <input id="productStock" type="number" min="0" step="1" required placeholder="25">
+          </label>
+          <label class="full-span">
+            Description
+            <textarea id="productDescription" rows="2" placeholder="Short product detail"></textarea>
+          </label>
+          <label class="full-span">
+            Product Image
+            <input id="productImage" type="file" accept="image/*">
+          </label>
+          <div class="full-span action-row">
+            <button type="submit" class="primary-btn">Add Product</button>
+          </div>
+        </form>
+        <div id="productList" class="product-grid"></div>
+      </section>
+
+      <section class="panel sales-panel">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow">Billing</p>
+            <h2>Create Sale Invoice</h2>
+          </div>
+        </div>
+
+        <form id="customerForm" class="form-grid">
+          <label>
+            Customer Name
+            <input id="customerName" type="text" placeholder="Customer name">
+          </label>
+          <label>
+            Mobile Number
+            <input id="customerPhone" type="tel" placeholder="9876543210">
+          </label>
+          <label>
+            Discount
+            <input id="discount" type="number" min="0" step="0.01" value="0">
+          </label>
+          <label>
+            GST / Tax %
+            <input id="taxPercent" type="number" min="0" step="0.01" value="0">
+          </label>
+        </form>
+
+        <div class="toolbar">
+          <input id="searchProducts" type="search" placeholder="Search products to bill">
+          <select id="categoryFilter">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+
+        <div id="billingProductList" class="product-grid compact-grid"></div>
+
+        <div class="invoice-layout">
+          <div class="cart-card">
+            <div class="panel-title">
+              <div>
+                <p class="eyebrow">Current Sale</p>
+                <h3>Invoice Cart</h3>
+              </div>
+            </div>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="totals">
+              <div><span>Subtotal</span><strong id="subtotalValue">Rs 0.00</strong></div>
+              <div><span>Discount</span><strong id="discountValue">Rs 0.00</strong></div>
+              <div><span>Tax</span><strong id="taxValue">Rs 0.00</strong></div>
+              <div class="grand-total"><span>Total</span><strong id="totalValue">Rs 0.00</strong></div>
+            </div>
+            <div class="action-row">
+              <button id="completeSaleBtn" class="primary-btn" type="button">Complete Billing</button>
+              <button id="clearCartBtn" class="secondary-btn" type="button">Clear Cart</button>
+            </div>
+          </div>
+
+          <div class="invoice-card" id="invoiceCard">
+            <div class="invoice-header">
+              <div>
+                <div class="invoice-brand">
+                  <div class="brand-mark small-mark" id="invoiceBrandMark" aria-hidden="true">
+                    <span>H</span>
+                    <span>M</span>
+                    <span>F</span>
+                  </div>
+                  <img id="invoiceLogoImage" class="invoice-logo-image hidden" alt="Invoice logo">
+                  <div class="invoice-brand-copy">
+                    <p class="eyebrow">Invoice Preview</p>
+                    <h3 id="invoiceBusinessName">HMF Chemical Enterprises</h3>
+                  </div>
+                </div>
+                <p id="invoiceBusinessMeta" class="muted"></p>
+              </div>
+              <div class="invoice-badge" id="invoiceNumber">INV-001</div>
+            </div>
+
+            <div class="invoice-info">
+              <div>
+                <span>Customer</span>
+                <strong id="invoiceCustomer">Walk-in Customer</strong>
+              </div>
+              <div>
+                <span>Phone</span>
+                <strong id="invoicePhone">-</strong>
+              </div>
+              <div>
+                <span>Date</span>
+                <strong id="invoiceDate"></strong>
+              </div>
+            </div>
+
+            <div id="invoiceLines" class="invoice-lines"></div>
+
+            <div class="invoice-summary">
+              <div><span>Total Amount</span><strong id="invoiceTotal">Rs 0.00</strong></div>
+            </div>
+
+            <div class="payment-box">
+              <div>
+                <h4>Payment</h4>
+                <p id="invoicePaymentNote" class="muted">Add your UPI or payment details in settings.</p>
+              </div>
+              <img id="invoiceQr" class="invoice-qr" alt="Invoice QR code">
+            </div>
+
+            <div class="action-row">
+              <button id="printInvoiceBtn" class="secondary-btn" type="button">Print Invoice</button>
+              <button id="smsInvoiceBtn" class="primary-btn" type="button">Send SMS</button>
+              <button id="whatsappInvoiceBtn" class="secondary-btn" type="button">WhatsApp</button>
+              <button id="copyInvoiceBtn" class="secondary-btn" type="button">Copy Text</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow">History</p>
+            <h2>Recent Invoices</h2>
+          </div>
+        </div>
+        <div id="invoiceHistory" class="history-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="productCardTemplate">
+    <article class="product-card">
+      <img class="product-image" alt="Product image">
+      <div class="product-body">
+        <div class="product-topline">
+          <span class="category-pill"></span>
+          <strong class="product-price"></strong>
+        </div>
+        <h3 class="product-title"></h3>
+        <p class="product-description muted"></p>
+        <div class="product-footer">
+          <span class="stock-text"></span>
+          <div class="card-actions"></div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

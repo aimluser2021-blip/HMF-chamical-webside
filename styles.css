@@ -1,0 +1,545 @@
+:root {
+  --bg: #f4efe6;
+  --panel: rgba(255, 251, 245, 0.88);
+  --panel-strong: #fff9f0;
+  --ink: #1f1d1a;
+  --muted: #6b6255;
+  --line: rgba(100, 78, 45, 0.16);
+  --brand: #c86424;
+  --brand-dark: #8f4315;
+  --accent: #234b44;
+  --shadow: 0 24px 60px rgba(74, 47, 18, 0.12);
+  --radius: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(200, 100, 36, 0.12), transparent 30%),
+    radial-gradient(circle at top right, rgba(35, 75, 68, 0.12), transparent 25%),
+    linear-gradient(180deg, #f9f4ec 0%, var(--bg) 100%);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1280px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+.hero,
+.panel {
+  animation: rise 0.5s ease;
+}
+
+.hero > div,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.hero > div:first-child {
+  padding: 28px;
+}
+
+.brand-lockup,
+.invoice-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-lockup {
+  margin-bottom: 18px;
+}
+
+.brand-mark {
+  width: 78px;
+  height: 78px;
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 8px;
+  background:
+    linear-gradient(135deg, #1f4a44 0%, #29665d 48%, #c86424 100%);
+  color: #fffef7;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.brand-mark span {
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.brand-mark span:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.small-mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+}
+
+.small-mark span {
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.brand-logo-image,
+.invoice-logo-image {
+  object-fit: contain;
+  background: #fff;
+  border-radius: 18px;
+}
+
+.brand-logo-image {
+  width: 120px;
+  height: 86px;
+}
+
+.invoice-logo-image {
+  width: 72px;
+  height: 72px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.brand-copy,
+.invoice-brand-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.brand-copy strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.2rem;
+}
+
+.hero h1,
+.panel h2,
+.panel h3,
+.payment-box h4 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.hero h1 {
+  margin-top: 8px;
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  line-height: 0.95;
+}
+
+.hero-copy {
+  width: min(640px, 100%);
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.hero-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(35, 75, 68, 0.94), rgba(23, 48, 43, 0.95));
+  color: #eff8f5;
+}
+
+.hero-card-label,
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.dashboard {
+  display: grid;
+  gap: 24px;
+}
+
+.panel {
+  padding: 24px;
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #fffdfa;
+  color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.full-span {
+  grid-column: 1 / -1;
+}
+
+.action-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn,
+.ghost-btn,
+.small-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.ghost-btn:hover,
+.small-btn:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn {
+  background: var(--brand);
+  color: #fff;
+}
+
+.secondary-btn {
+  background: #ece3d6;
+  color: var(--ink);
+}
+
+.ghost-btn,
+.small-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.small-btn {
+  padding: 8px 12px;
+  font-size: 0.88rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.qr-preview-wrap {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, max-content));
+  align-items: start;
+}
+
+.qr-preview,
+.invoice-qr,
+.logo-preview {
+  width: 140px;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+  background: #fff;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.compact-grid {
+  margin-top: 18px;
+}
+
+.product-card {
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
+}
+
+.product-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #f5dfc5, #ecf2ef);
+}
+
+.product-body {
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.product-topline,
+.product-footer,
+.invoice-info,
+.totals > div,
+.payment-box {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.category-pill,
+.invoice-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(200, 100, 36, 0.12);
+  color: var(--brand-dark);
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.product-title {
+  font-size: 1.05rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+}
+
+.invoice-layout {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.cart-card,
+.invoice-card {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel-strong);
+  padding: 20px;
+}
+
+.cart-items,
+.invoice-lines,
+.history-list {
+  display: grid;
+  gap: 12px;
+}
+
+.cart-line,
+.invoice-line,
+.history-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: #fffdf9;
+}
+
+.cart-line {
+  display: grid;
+  grid-template-columns: 1.6fr auto auto auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.qty-input {
+  width: 72px;
+  text-align: center;
+}
+
+.totals {
+  margin: 16px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.grand-total {
+  font-size: 1.15rem;
+}
+
+.invoice-header,
+.history-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.invoice-header > div:first-child {
+  display: grid;
+  gap: 10px;
+}
+
+.invoice-info {
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+.invoice-info div,
+.invoice-summary div {
+  display: grid;
+  gap: 4px;
+}
+
+.invoice-summary {
+  padding-top: 12px;
+  margin-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.payment-box {
+  margin: 20px 0;
+  padding: 16px;
+  border-radius: 20px;
+  background: #f8f1e8;
+}
+
+.history-card {
+  display: grid;
+  gap: 10px;
+}
+
+.history-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  text-align: center;
+  color: var(--muted);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .invoice-layout,
+  .toolbar,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-line {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .hero,
+  #settingsForm,
+  #productForm,
+  #productList,
+  #billingProductList,
+  #searchProducts,
+  #categoryFilter,
+  .cart-card,
+  #invoiceHistory,
+  .panel:not(.sales-panel) {
+    display: none !important;
+  }
+
+  .page-shell,
+  .dashboard,
+  .sales-panel,
+  .invoice-layout,
+  .invoice-card {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border: 0;
+    background: #fff;
+  }
+}
